@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELA Test: The Frozen Accident</title>
+    <style>
+        :root { --primary: #004a99; --bg: #f8f9fa; }
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; max-width: 850px; margin: 0 auto; padding: 20px; background-color: var(--bg); }
+        .test-header { background: var(--primary); color: white; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+        .passage { background: white; padding: 30px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 30px; }
+        .question-card { background: white; padding: 25px; border-radius: 8px; border-left: 5px solid #004a99; margin-bottom: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .option { display: block; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; position: relative; }
+        .option:hover { background: #f0f7ff; }
+        .option.selected { background: #d1e7ff; border-color: var(--primary); font-weight: bold; }
+        .option.eliminated { text-decoration: line-through; color: #aaa; opacity: 0.5; }
+        .eliminate-btn { float: right; font-size: 0.7em; color: #cc0000; border: 1px solid #cc0000; padding: 2px 5px; border-radius: 3px; }
+        .part-label { font-weight: bold; color: var(--primary); display: block; margin-top: 15px; text-transform: uppercase; font-size: 0.85em; }
+        select { padding: 8px; border-radius: 4px; border: 2px solid var(--primary); }
+        .submit-area { text-align: center; padding: 40px; }
+        #submit-final { background: #28a745; color: white; padding: 15px 40px; border: none; border-radius: 8px; font-size: 1.2em; cursor: pointer; }
+        #submit-final:hover { background: #218838; }
+        #results-screen { display: none; background: white; padding: 30px; border-radius: 8px; border: 2px solid var(--primary); text-align: center; }
+        @media print { .eliminate-btn, #submit-final { display: none; } }
+    </style>
+</head>
+<body>
+
+<div id="test-content">
+    <div class="test-header">
+        <h1>ELA Reading Assessment</h1>
+        <p>Student Name: _________________________________</p>
+    </div>
+
+    <div class="passage">
+        <h2 style="text-align: center;">The Frozen Accident</h2>
+        <p><strong>Paragraph 1:</strong> In the winter of 1905, an eleven-year-old boy named Frank Epperson lived in San Francisco. On one chilly evening, Frank mixed powdered soda and water with a wooden stick. When his mother called him for dinner, he accidentally left the glass on the porch railing.</p>
+        <p><strong>Paragraph 2:</strong> That night, temperatures hit record lows. The next morning, Frank found a frozen cylinder of flavored ice. He pulled the stick, and the ice came out of the glass. He had accidentally discovered a delicious treat.</p>
+        <p><strong>Paragraph 3:</strong> Frank originally named it the "Epsicle." Years later, his children kept asking for "Pop's 'sicles." In 1923, he applied for a patent (a legal document proving he was the inventor) and changed the name to "Popsicle."</p>
+        <p><strong>Paragraph 4:</strong> Today, billions of Popsicles are sold every year. Frank proved that some of the best ideas are the ones you never intended to have.</p>
+    </div>
+
+    <div class="question-card" id="q1">
+        <p><strong>Question 1</strong></p>
+        <span class="part-label">Part A</span>
+        <p>What does the phrase <strong>physical change</strong> mean as used in Paragraph 2?</p>
+        <div class="option-container" data-correct="C">
+            <div class="option" onclick="select(this)" data-value="A">A. A change in the way a person thinks <span class="eliminate-btn" onclick="eliminate(event, this)">X</span></div>
+            <div class="option" onclick="select(this)" data-value="B">B. Something breaking into pieces <span class="eliminate-btn" onclick="eliminate(event, this)">X</span></div>
+            <div class="option" onclick="select(this)" data-value="C">C. A substance changing from liquid to solid <span class="eliminate-btn" onclick="eliminate(event, this)">X</span></div>
+        </div>
+        <span class="part-label">Part B</span>
+        <p>Which detail best supports the answer to Part A?</p>
+        <div class="option-container" data-correct="B">
+            <div class="option" onclick="select(this)" data-value="A">A. "...slept warmly inside..."</div>
+            <div class="option" onclick="select(this)" data-value="B">B. "...found a frozen cylinder of flavored ice."</div>
+            <div class="option" onclick="select(this)" data-value="C">C. "...accidentally discovered something..."</div>
+        </div>
+    </div>
+
+    <div class="question-card" id="q2">
+        <p><strong>Question 2</strong></p>
+        <p>Select the <strong>two</strong> reasons why the name was changed to "Popsicle."</p>
+        <div class="option-container" data-correct="B,D">
+            <div class="option" onclick="toggleMulti(this)" data-value="A">A. Frank liked the word icicle better.</div>
+            <div class="option" onclick="toggleMulti(this)" data-value="B">B. It was the name his children used.</div>
+            <div class="option" onclick="toggleMulti(this)" data-value="C">C. The city of San Francisco suggested it.</div>
+            <div class="option" onclick="toggleMulti(this)" data-value="D">D. It used his children's nickname for him, "Pop."</div>
+        </div>
+    </div>
+
+    <div class="question-card" id="q3">
+        <p><strong>Question 3</strong></p>
+        <p>Frank 
+            <select id="q3-a"><option value="">--select--</option><option value="correct">forgot</option><option value="wrong">hid</option></select> 
+            his drink on the porch because he was 
+            <select id="q3-b"><option value="">--select--</option><option value="wrong">scared</option><option value="correct">in a hurry</option></select> 
+            to get to dinner.
+        </p>
+    </div>
+
+    <div class="submit-area">
+        <button id="submit-final" onclick="submitTest()">Finish and Submit Test</button>
+    </div>
+</div>
+
+<div id="results-screen">
+    <h2>Test Completed!</h2>
+    <p>Thank you for completing the assessment.</p>
+    <p id="final-score-text"></p>
+    <button onclick="window.print()">Save/Print Results for Teacher</button>
+</div>
+
+<script>
+    function eliminate(event, el) {
+        event.stopPropagation();
+        el.parentElement.classList.toggle('eliminated');
+    }
+
+    function select(el) {
+        if (el.classList.contains('eliminated')) return;
+        el.parentElement.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    function toggleMulti(el) {
+        if (el.classList.contains('eliminated')) return;
+        el.classList.toggle('selected');
+    }
+
+    function submitTest() {
+        if(!confirm("Are you sure you want to submit? You cannot change your answers after this.")) return;
+        
+        let score = 0;
+        let total = 3; // Total questions in this demo snippet
+
+        // Q1 Logic
+        const q1a = document.querySelector('#q1 [data-correct="C"] .selected');
+        const q1b = document.querySelector('#q1 [data-correct="B"] .selected');
+        if(q1a && q1b) score++;
+
+        // Q2 Logic
+        const q2Selected = Array.from(document.querySelectorAll('#q2 .selected')).map(el => el.getAttribute('data-value')).sort().join(',');
+        if(q2Selected === "B,D") score++;
+
+        // Q3 Logic
+        if(document.getElementById('q3-a').value === 'correct' && document.getElementById('q3-b').value === 'correct') score++;
+
+        document.getElementById('test-content').style.display = 'none';
+        document.getElementById('results-screen').style.display = 'block';
+        document.getElementById('final-score-text').innerHTML = `You answered the questions and your results have been recorded. <br><br> <strong>Questions Correct: ${score} / ${total}</strong>`;
+    }
+</script>
+
+</body>
+</html>
